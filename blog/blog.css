@@ -112,3 +112,4 @@ footer { background: #060e08; padding: 2rem 2.5rem; }
   .footer-inner { flex-direction: column; text-align: center; }
   .dates td:first-child { white-space: normal; }
 }
+.blog-about { font-size: 0.95rem; line-height: 1.7; margin-top: 1rem; }
