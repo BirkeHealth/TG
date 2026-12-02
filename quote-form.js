@@ -140,6 +140,7 @@
           if (success) { success.hidden = false; success.focus(); }
           if (window.gtag) window.gtag("event", "generate_lead", { form_site: data.site });
           if (window.fbq) window.fbq("track", "Lead");
+          if (window.umami) window.umami.track("lead");
         })
         .catch(function (err) {
           if (status) status.textContent = err && err.message && err.message !== "Failed to fetch" ? err.message : t.network;
