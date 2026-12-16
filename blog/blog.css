@@ -12,8 +12,8 @@ body { font-family: var(--font); background: var(--white); color: var(--black); 
 /* NAV */
 nav { background: var(--black); border-bottom: 2px solid var(--green); position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 72px; }
 .nav-logo img { height: 56px; width: auto; display: block; }
-.nav-links { display: flex; gap: 2rem; list-style: none; }
-.nav-links a { color: rgba(255,255,255,.72); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
+.nav-links { display: flex; gap: 1.3rem; list-style: none; }
+.nav-links a { white-space: nowrap; color: rgba(255,255,255,.72); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
 .nav-links a:hover, .nav-links a.active { color: var(--green-light); }
 .nav-cta { background: var(--green-light) !important; color: var(--black) !important; padding: 0.5rem 1.4rem !important; border-radius: 50px; }
 .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 6px; }
@@ -102,6 +102,12 @@ footer { background: #060e08; padding: 2rem 2.5rem; }
 .footer-nav { display: flex; gap: 2rem; list-style: none; }
 .footer-nav a { font-size: .73rem; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.35); text-decoration: none; font-weight: 700; }
 .footer-nav a:hover { color: var(--green-light); }
+
+@media (max-width: 1160px) {
+  .nav-links { display: none; }
+  .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--black); padding: 1.5rem 2rem; border-bottom: 2px solid var(--green-light); gap: 1.2rem; }
+  .hamburger { display: flex; }
+}
 
 @media (max-width: 760px) {
   nav { padding: 0 1.25rem; }
