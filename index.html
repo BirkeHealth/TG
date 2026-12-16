@@ -17,274 +17,104 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap"></noscript>
   <style>
-    :root {
-      --green: #1DB954;
-      --green-dark: #159c44;
-      --green-light: #a5ff57;
-      --green-deep: #0d6e2f;
-      --yellow: #F5C842;
-      --black: #0a0a0a;
-      --dark: #111a14;
-      --card-bg: #f0f7f2;
-      --muted: #4a5e4f;
-      --white: #ffffff;
-      --font: 'Montserrat', sans-serif;
-      --display: 'Playfair Display', Georgia, serif;
-    }
+    :root { --accent: #0d6e2f; --accent-dark: #095223; --accent-pale: #eaf6ee; --ink: #1f2328; --muted: #5b6470; --line: #e3e6ea; --soft: #f6f7f9; --white: #fff;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: var(--font); background: var(--white); color: var(--black); line-height: 1.6; }
-
-    /* ── PROMO BANNER ── */
-    .promo-banner {
-      background: var(--green-light);
-      text-align: center;
-      padding: 0.55rem 1rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--black);
-      letter-spacing: 0.04em;
-    }
-    .promo-banner a { color: var(--black); text-decoration: underline; }
-
-    /* ── NAV ── */
-    nav {
-      background: var(--black);
-      border-bottom: 2px solid var(--green);
-      position: sticky; top: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 2.5rem; height: 72px;
-    }
-    .nav-logo img { height: 56px; width: auto; display: block; }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a { color: rgba(255,255,255,.72); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: color .2s; }
-    .nav-links a:hover, .nav-links a.active { color: var(--green-light); }
-    .nav-cta { background: var(--green-light) !important; color: var(--black) !important; padding: 0.5rem 1.4rem !important; border-radius: 50px; font-weight: 700 !important; }
-    .nav-cta:hover { background: var(--green) !important; color: #fff !important; }
-    .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 6px; }
-    .hamburger span { display: block; width: 26px; height: 2px; background: var(--green-light); border-radius: 2px; }
-
-    /* ── HERO ── */
-    .hero {
-      background: var(--dark);
-      min-height: 88vh;
-      display: flex; align-items: center;
-      position: relative; overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse at 20% 60%, rgba(165,255,87,.12) 0%, transparent 55%),
-                  radial-gradient(ellipse at 85% 25%, rgba(245,200,66,.08) 0%, transparent 50%);
-    }
-    .hero-inner {
-      position: relative; z-index: 2;
-      max-width: 1160px; margin: 0 auto;
-      padding: 5rem 2.5rem;
-      display: grid; grid-template-columns: 1.1fr 0.9fr;
-      align-items: center; gap: 4rem;
-    }
-    .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--green-light); margin-bottom: 1.25rem;
-    }
-    .hero-eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--green-light); }
-    .hero-title {
-      font-family: var(--display);
-      font-size: clamp(2.4rem, 5vw, 4rem);
-      font-weight: 900; color: var(--white);
-      line-height: 1.1; letter-spacing: -.02em;
-      margin-bottom: 1.25rem;
-    }
-    .hero-title em { font-style: italic; color: var(--green-light); }
-    .hero-sub {
-      font-size: 1rem; color: rgba(255,255,255,.62);
-      max-width: 480px; margin-bottom: 2.5rem;
-      font-weight: 300; line-height: 1.8;
-    }
-    .hero-sub strong { color: var(--green-light); font-weight: 700; }
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .btn-pill {
-      display: inline-flex; align-items: center; gap: .5rem;
-      padding: .9rem 2rem; border-radius: 50px;
-      font-weight: 700; font-size: .88rem; text-decoration: none;
-      text-transform: uppercase; letter-spacing: .05em;
-      transition: transform .2s, box-shadow .2s;
-      font-family: var(--font);
-    }
-    .btn-green { background: var(--green-light); color: var(--black); box-shadow: 0 4px 20px rgba(165,255,87,.35); }
-    .btn-green:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(165,255,87,.45); }
-    .btn-yellow { background: var(--yellow); color: var(--black); }
-    .btn-yellow:hover { transform: translateY(-2px); background: #d4a800; }
-    /* badge card */
-    .hero-badge {
-      background: rgba(255,255,255,.04);
-      border: 1px solid rgba(165,255,87,.25);
-      border-radius: 20px; padding: 2rem 1.75rem;
-      text-align: center; backdrop-filter: blur(10px);
-    }
-    .badge-price { font-family: var(--display); font-size: 4rem; font-weight: 900; color: var(--green-light); line-height: 1; }
-    .badge-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.4); font-weight: 600; margin-bottom: .3rem; }
-    .badge-desc { font-size: .92rem; color: rgba(255,255,255,.72); font-weight: 300; margin: .75rem 0; line-height: 1.6; }
-    .badge-divider { width: 40px; height: 1px; background: var(--green-light); opacity: .35; margin: 1rem auto; }
-    .badge-stat { font-family: var(--display); font-size: 1.8rem; font-weight: 700; color: var(--yellow); }
-    .badge-stat-label { font-size: .7rem; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .08em; }
-
-    /* ── PARTNERS ── */
-    .partners { background: var(--card-bg); padding: 2.5rem 2rem; border-bottom: 1px solid #d8eedd; }
-    .partners-inner { max-width: 960px; margin: 0 auto; text-align: center; }
-    .partners-label { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.6rem; font-weight: 700; }
-    .partners-logos { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 3rem; }
-    .partner-name { font-size: .95rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #9abfa4; transition: color .2s; cursor: default; }
-    .partner-name:hover { color: var(--green-dark); }
-
-    /* ── ABOUT ── */
-    .about { max-width: 1160px; margin: 0 auto; padding: 6rem 2.5rem; }
-    .section-tag { display: inline-block; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--green-dark); font-weight: 700; margin-bottom: .6rem; }
-    .section-heading { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 900; color: var(--black); line-height: 1.1; margin-bottom: .6rem; letter-spacing: -.02em; }
-    .section-sub { font-size: 1rem; color: var(--muted); font-weight: 300; max-width: 560px; margin-bottom: 3.5rem; line-height: 1.75; }
-    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
-    .card {
-      background: var(--white); border: 1px solid #d8eedd;
-      border-radius: 16px; overflow: hidden;
-      transition: transform .25s, box-shadow .25s;
-    }
-    .card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(29,185,84,.12); }
-    .card-img { width: 100%; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
-    .bg-a { background: linear-gradient(135deg, #e8f5ee, #d0f0dc); }
-    .bg-b { background: linear-gradient(135deg, #fef9e7, #fdf3c2); }
-    .bg-c { background: linear-gradient(135deg, #e8f5ee, #c8ead4); }
-    .card-body { padding: 1.75rem; }
-    .card-tag { display: inline-block; background: #e8f5ee; color: var(--green-deep); font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .22rem .75rem; border-radius: 50px; margin-bottom: .85rem; }
-    .card h3 { font-family: var(--display); font-size: 1.12rem; font-weight: 700; color: var(--black); margin-bottom: .65rem; line-height: 1.3; }
-    .card p { font-size: .9rem; color: var(--muted); line-height: 1.75; font-weight: 300; }
-
-    /* ── REVIEWS ── */
-    .reviews { background: var(--dark); padding: 5.5rem 2.5rem; }
-    .reviews-inner { max-width: 1160px; margin: 0 auto; }
-    .reviews .section-tag { color: var(--green-light); }
-    .reviews .section-heading { color: var(--white); }
-    .reviews .section-sub { color: rgba(255,255,255,.48); margin-bottom: 3rem; }
-    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    .review-card { background: rgba(255,255,255,.04); border: 1px solid rgba(165,255,87,.18); border-radius: 14px; padding: 1.75rem; transition: border-color .2s; }
-    .review-card:hover { border-color: var(--green-light); }
-    .review-badge { display: inline-flex; align-items: center; gap: .4rem; font-size: .72rem; font-weight: 700; color: var(--green-light); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .75rem; }
-    .review-badge svg { width: 16px; height: 16px; fill: #F277A7; flex-shrink: 0; }
-    .review-text { font-size: .9rem; color: rgba(255,255,255,.7); font-style: italic; line-height: 1.7; margin-bottom: 1.25rem; }
-    .review-author { display: flex; align-items: center; gap: .5rem; }
-    .review-author-icon { width: 32px; height: 32px; background: var(--dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .review-author-icon svg { width: 18px; height: 18px; fill: #1877F2; }
-    .review-author-name { font-size: .78rem; font-weight: 700; color: var(--green-light); }
-    .review-author-date { font-size: .7rem; color: rgba(255,255,255,.28); }
-    .reviews-footer { text-align: center; margin-top: 2.5rem; }
-    .reviews-footer a { font-size: .85rem; color: var(--green-light); text-decoration: none; font-weight: 700; border-bottom: 1px solid rgba(165,255,87,.4); padding-bottom: 2px; transition: border-color .2s; }
-    .reviews-footer a:hover { border-color: var(--green-light); }
-
-    /* ── CONTACT ── */
-    .contact { background: var(--card-bg); padding: 6rem 2.5rem; }
-    .contact-grid { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
-    .contact .section-tag { color: var(--green-dark); }
-    .contact .section-heading { color: var(--black); }
-    .contact .section-sub { color: var(--muted); margin-bottom: 2.5rem; }
-    .contact-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.75rem; }
-    .contact-icon { width: 44px; height: 44px; background: #d0f0dc; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
-    .contact-item-text strong { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--green-deep); font-weight: 700; margin-bottom: .15rem; }
-    .contact-item-text span, .contact-item-text a { font-size: .95rem; color: var(--muted); font-weight: 300; }
-    .contact-item-text a { color: var(--black); font-weight: 600; text-decoration: none; }
-    .contact-item-text a:hover { color: var(--green-dark); }
-    .hours-table { width: 100%; border-collapse: collapse; margin-top: .4rem; }
-    .hours-table td { padding: .28rem 0; font-size: .88rem; color: var(--muted); font-weight: 300; }
-    .hours-table td:first-child { font-weight: 600; color: var(--black); width: 56px; }
-    /* form */
-    .form-title { font-family: var(--display); font-size: 1.25rem; font-weight: 700; color: var(--black); margin-bottom: 1.25rem; }
-    .form-field { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1rem; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .form-field label { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-    .form-field input, .form-field textarea {
-      background: var(--white); border: 1.5px solid #c8dece;
-      border-radius: 10px; padding: .75rem 1rem;
-      font-family: var(--font); font-size: .93rem;
-      color: var(--black); outline: none; resize: vertical;
-      transition: border-color .2s;
-    }
-    .form-field input:focus, .form-field textarea:focus { border-color: var(--green); }
-    .form-field textarea { min-height: 120px; }
-    .btn-submit {
-      display: inline-flex; align-items: center; gap: .5rem;
-      background: var(--green-light); color: var(--black);
-      padding: .85rem 2rem; border-radius: 50px;
-      font-weight: 700; font-size: .88rem; border: none; cursor: pointer;
-      font-family: var(--font); text-transform: uppercase; letter-spacing: .05em;
-      box-shadow: 0 4px 20px rgba(165,255,87,.3);
-      transition: transform .2s, box-shadow .2s;
-    }
-    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(165,255,87,.4); }
-    /* quote form */
-    .quote-wrap { scroll-margin-top: 90px; }
-    .quote-intro { color: var(--muted); font-size: .9rem; margin: -.5rem 0 1.25rem; }
-    .form-field select {
-      background: var(--white); border: 1.5px solid #c8dece;
-      border-radius: 10px; padding: .75rem 1rem;
-      font-family: var(--font); font-size: .93rem; color: var(--black); outline: none;
-    }
-    .form-field select:focus { border-color: var(--green); }
-    .quote-consent { margin-bottom: 1rem; }
-    .quote-consent label { display: flex; gap: .75rem; align-items: flex-start; font-size: .74rem; line-height: 1.55; color: var(--muted); cursor: pointer; }
-    .quote-consent strong { color: var(--black); }
-    .quote-consent input { margin-top: .2rem; width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--green); }
-    .has-error input, .has-error select { border-color: #d93025 !important; }
-    .field-error { color: #d93025; font-size: .78rem; }
-    .quote-consent .field-error { display: block; margin: .4rem 0 0 1.9rem; }
-    .quote-status { color: #d93025; font-size: .88rem; min-height: 1em; margin-top: .6rem; }
-    .btn-submit:disabled { opacity: .6; cursor: wait; transform: none; }
+    body { font-family: var(--font); color: var(--ink); background: var(--white); line-height: 1.55; font-size: 16px; }
+    a { color: var(--accent); }
+    img { max-width: 100%; height: auto; }
+    .hero-grid > *, .form-row > * { min-width: 0; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+    .disclosure { background: var(--soft); border-bottom: 1px solid var(--line); font-size: .78rem; color: var(--muted); padding: .45rem 0; }
+    .deadline-bar { background: var(--accent); color: #fff; text-align: center; font-size: .9rem; padding: .55rem 1rem; }
+    .deadline-bar a { color: #fff; font-weight: 700; }
+    nav.site-nav { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
+    nav.site-nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 68px; }
+    .nav-logo img { display: block; }
+    .nav-links { display: flex; align-items: center; gap: 1.6rem; list-style: none; }
+    .nav-links a { color: var(--ink); text-decoration: none; font-size: .95rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links .nav-cta { background: var(--accent); color: #fff; padding: .55rem 1.1rem; border-radius: 999px; font-weight: 600; }
+    .nav-links .nav-cta:hover { background: var(--accent-dark); color: #fff; }
+    .hamburger { display: none; background: none; border: 0; padding: .5rem; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; }
+    .hero { background: linear-gradient(180deg, var(--accent-pale) 0%, #fff 100%); padding: 3.5rem 0 3rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: start; }
+    .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .8rem; }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.12; letter-spacing: -.02em; margin-bottom: 1rem; }
+    .hero-sub { font-size: 1.15rem; color: var(--muted); max-width: 34rem; margin-bottom: 1.5rem; }
+    .checks { list-style: none; display: grid; gap: .7rem; margin-bottom: 1.5rem; }
+    .checks li { display: flex; gap: .65rem; align-items: flex-start; font-size: 1rem; }
+    .checks li::before { content: ""; flex: none; width: 1.3rem; height: 1.3rem; border-radius: 50%; margin-top: .1rem;
+      background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3Cpath fill='none' stroke='white' stroke-width='2.2' d='M5 10.5l3.2 3.2L15 6.8'/%3E%3C/svg%3E") center/100% no-repeat; }
+    .hero-phone { font-size: .95rem; color: var(--muted); }
+    .hero-phone a { font-weight: 700; text-decoration: none; }
+    .quote-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.6rem; box-shadow: 0 10px 30px rgba(20,30,45,.08); scroll-margin-top: 90px; }
+    .quote-title { font-size: 1.35rem; margin-bottom: .3rem; }
+    .quote-intro { color: var(--muted); font-size: .92rem; margin-bottom: 1.1rem; }
+    .quote-form { display: grid; gap: .85rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
+    .form-group, .form-field { display: grid; gap: .3rem; align-content: start; }
+    .quote-form label { font-size: .8rem; font-weight: 600; color: var(--ink); }
+    .quote-form input[type=text], .quote-form input[type=tel], .quote-form input[type=email], .quote-form input[type=date], .quote-form select {
+      width: 100%; font: inherit; font-size: .95rem; padding: .65rem .8rem; border: 1px solid #c9ced6; border-radius: 8px; background: #fff; color: var(--ink); }
+    .quote-form input:focus, .quote-form select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+    .quote-consent label { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; font-size: .74rem; line-height: 1.5; color: var(--muted); cursor: pointer; }
+    .quote-consent strong { color: var(--ink); }
+    .quote-consent input { margin-top: .2rem; width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
+    .quote-form button[type=submit] { font: inherit; font-weight: 700; font-size: 1rem; background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: .85rem 1.2rem; cursor: pointer; }
+    .quote-form button[type=submit]:hover { background: var(--accent-dark); }
+    .quote-form button[type=submit]:disabled { opacity: .6; cursor: wait; }
+    .has-error input, .has-error select { border-color: #c62828 !important; }
+    .field-error { color: #c62828; font-size: .78rem; }
+    .quote-consent .field-error { display: block; margin: .3rem 0 0 1.7rem; }
+    .quote-status { color: #c62828; font-size: .9rem; min-height: 1em; }
     .quote-form[hidden] { display: none !important; }
     .quote-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-    .quote-success a { color: var(--green-deep); font-weight: 700; }
+    .form-success { display: none; background: var(--accent-pale); border: 1px solid var(--accent); border-radius: 10px; padding: 1.1rem; text-align: center; }
     .quote-success:not([hidden]) { display: block; }
-    .form-success { display: none; background: #e8f5ee; border: 1px solid var(--green); border-radius: 10px; padding: 1rem; color: var(--green-deep); font-size: .9rem; text-align: center; margin-top: .75rem; }
-
-    /* ── SOCIAL ── */
-    .social-bar { background: var(--black); padding: 3rem 2rem; text-align: center; }
-    .social-bar h3 { font-family: var(--display); font-size: 1.5rem; font-weight: 700; color: var(--white); margin-bottom: 1.5rem; }
-    .social-links { display: flex; justify-content: center; gap: 1.25rem; }
-    .social-link {
-      display: inline-flex; align-items: center; gap: .6rem;
-      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
-      border-radius: 50px; padding: .7rem 1.6rem;
-      color: var(--white); text-decoration: none; font-size: .85rem; font-weight: 700;
-      transition: background .2s, border-color .2s, color .2s;
-    }
-    .social-link:hover { background: rgba(165,255,87,.15); border-color: var(--green-light); color: var(--green-light); }
-
-    /* ── FOOTER ── */
-    footer { background: #060e08; padding: 2rem 2.5rem; }
-    .footer-inner { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; }
-    .footer-copy { font-size: .78rem; color: rgba(255,255,255,.28); }
-    .footer-copy strong { color: var(--green-light); }
-    .footer-nav { display: flex; gap: 2rem; list-style: none; }
-    .footer-nav a { font-size: .73rem; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.28); text-decoration: none; font-weight: 700; transition: color .2s; }
-    .footer-nav a:hover { color: var(--green-light); }
-
-    /* ── RESPONSIVE ── */
+    section.block { padding: 3.5rem 0; }
+    section.block.soft { background: var(--soft); }
+    .section-title { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.01em; margin-bottom: .5rem; }
+    .section-sub { color: var(--muted); max-width: 40rem; margin-bottom: 2rem; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; counter-reset: s; }
+    .steps li { counter-increment: s; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; }
+    .steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; margin-bottom: .7rem; }
+    .steps h3 { font-size: 1.05rem; margin-bottom: .3rem; }
+    .steps p { color: var(--muted); font-size: .94rem; }
+    .guides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .guide { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; text-decoration: none; color: var(--ink); transition: box-shadow .15s, transform .15s; }
+    .guide:hover { box-shadow: 0 8px 24px rgba(20,30,45,.1); transform: translateY(-2px); }
+    .guide h3 { font-size: 1.02rem; line-height: 1.35; margin-bottom: .5rem; }
+    .guide p { color: var(--muted); font-size: .9rem; flex: 1; }
+    .guide span { color: var(--accent); font-weight: 600; font-size: .9rem; margin-top: .8rem; }
+    .more-link { display: inline-block; margin-top: 1.4rem; font-weight: 600; }
+    .faq { max-width: 52rem; }
+    .faq details { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+    .faq summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--accent); }
+    .faq details[open] summary::after { content: "\2212"; }
+    .faq details p { color: var(--muted); margin-top: .6rem; }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .contact-grid div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
+    .contact-grid strong { display: block; margin-bottom: .25rem; }
+    .contact-grid span, .contact-grid a { color: var(--muted); }
+    footer { background: #14181d; color: #c9ced6; padding: 2.5rem 0; font-size: .85rem; }
+    footer a { color: #fff; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; display: grid; gap: .8rem; }
+    .footer-links, .footer-nav { list-style: none; display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .footer-copy { max-width: 60rem; line-height: 1.55; }
     @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
-      .hero-btns { justify-content: center; }
-      .hero-sub { margin: 0 auto 2.5rem; }
-      .hero-badge { max-width: 320px; margin: 0 auto; }
-      .cards-grid, .reviews-grid { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-grid, .steps, .guides, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero { padding-top: 2rem; }
+      .hamburger { display: block; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; padding: 1rem 1.25rem 1.4rem; gap: 1rem; }
+      .nav-links.open { display: flex; }
     }
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-      .footer-inner { flex-direction: column; text-align: center; }
-      .form-row { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
   </style>
   <script src="tracking.js" defer></script>
 <script type="application/ld+json">
@@ -343,126 +173,39 @@
 </script>
 </head>
 <body>
-
-<!-- PROMO BANNER -->
-<div class="promo-banner"> Información sobre seguros de salud 2027. <a href="#cotizar">Pide que te llame un agente autorizado.</a> </div>
-
-<!-- NAV -->
-<nav>
-  <a href="./" class="nav-logo">
-    <img src="logo-nav.webp" width="252" height="56" alt="Tu Guardián">
-  </a>
-  <ul class="nav-links">
-    <li><a href="./" class="active">Home</a></li>
-    <li><a href="#nosotros">Nosotros</a></li>
-    
-    <li><a href="#contacto">Contacto</a></li>
-    <li><a href="/blog/">Blog</a></li>
-    <li><a href="#cotizar" class="nav-cta">Hablar con un agente</a></li>
-  </ul>
-  <button class="hamburger" id="menuBtn" aria-label="Menú">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-inner">
-    <div>
-      <p class="hero-eyebrow">Información de Seguros de Salud</p>
-      <h1 class="hero-title">
-        Entiende tu seguro de salud<br>
-        <em>antes de elegir</em>
-      </h1>
-      <p class="hero-sub">
-        Guías en español sobre el mercado de seguros (ACA), fechas de inscripción y ayudas económicas. Si quieres hablar con alguien, pide que te llame un agente de seguros autorizado.
-      </p>
-      <div class="hero-btns">
-        <a href="#cotizar" class="btn-pill btn-green">Pide que te llame un agente autorizado</a>
-        <a href="tel:+13053071982" class="btn-pill btn-yellow">Llama al 305-307-1982</a>
-      </div>
+  <div class="disclosure"><div class="wrap">Divulgación publicitaria: Tu Guardián es un sitio informativo y publicitario, no una agencia de seguros. Los agentes autorizados a quienes lo referimos pueden pagarnos, y el pago no depende de que usted compre un plan.</div></div>
+  
+  <nav class="site-nav">
+    <div class="wrap">
+      <a href="/" class="nav-logo"><img src="logo-nav.webp" width="252" height="56" alt="Tu Guardián"></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#guides">Guías</a></li>
+        <li><a href="#how">Cómo funciona</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contacto</a></li>
+        <li><a href="#quote" class="nav-cta">Hablar con un agente</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Menú" id="menuBtn"><span></span><span></span><span></span></button>
     </div>
-    <div>
-      <div class="hero-badge">
-        <p class="badge-label">Sin costo para ti</p>
-        <p class="badge-desc">Tu Guardián es un sitio informativo y publicitario. No vende seguros ni da cotizaciones. Cuando pides una llamada, te contacta un agente autorizado.</p>
-      </div>
-    </div>
-  </div>
-</section>
+  </nav>
 
-<!-- ABOUT -->
-<section class="about" id="nosotros">
-  <p class="section-tag">Tu Guardian</p>
-  <h2 class="section-heading">Sobre Tu Guardián</h2>
-  <p class="section-sub">Información en español sobre el mercado de seguros ACA (Obamacare) y planes privados, para que sepas qué preguntar antes de elegir.</p>
-  <div class="cards-grid">
-    <div class="card">
-      <div class="card-img bg-a">🛡️</div>
-      <div class="card-body">
-        <span class="card-tag">Tu Guardian</span>
-        <h3>Tu Aliado de Confianza</h3>
-        <p>Tu Guardián es un sitio informativo sobre seguros de salud. Explicamos cómo funcionan los planes del mercado ACA (Obamacare) y los planes privados. No somos una agencia de seguros.</p>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Información de seguros de salud en Florida</p>
+        <h1>Entienda sus opciones de seguro de salud y hable con un agente autorizado</h1>
+        <p class="hero-sub">Guías en español sobre inscripción al Mercado (ACA), ayudas económicas y fechas límite. Cuando esté listo, pida que le llame un agente de seguros autorizado.</p>
+        <ul class="checks">
+        <li>Guías escritas para familias de Florida</li>
+        <li>Le llama un agente autorizado. Tu Guardián no vende seguros</li>
+        <li>Pedir la llamada es gratis</li>
+        </ul>
+        <p class="hero-phone">¿Prefiere hablar ahora? Llame al <a href="tel:3053071982">(305) 307-1982</a></p>
       </div>
-    </div>
-    <div class="card">
-      <div class="card-img bg-b">🎯</div>
-      <div class="card-body">
-        <span class="card-tag">Nuestra Misión</span>
-        <h3>Seguro Fácil Para Todos</h3>
-        <p>Nuestro objetivo es que las familias entiendan sus opciones y puedan hablar con un agente de seguros autorizado cuando lo pidan. Sin letra pequeña, sin complicaciones.</p>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-img bg-c">💚</div>
-      <div class="card-body">
-        <span class="card-tag">Por Qué Elegirnos</span>
-        <h3>Cómo Funciona</h3>
-        <p>Llenas el formulario y un agente de seguros autorizado te llama para explicarte tus opciones. El agente, no este sitio, ofrece y vende los planes.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contacto">
-  <div class="contact-grid">
-    <div>
-      <p class="section-tag">Contáctanos</p>
-      <h2 class="section-heading">Hable con Nosotros</h2>
-      <p class="section-sub">Nos encanta atender a nuestros clientes. Llámanos ahora mismo o envíanos el formulario.</p>
-
-      <div class="contact-item">
-        <div class="contact-icon">📍</div>
-        <div class="contact-item-text">
-          <strong>Área de servicio</strong>
-          <span>Todo Florida, por teléfono y en línea</span>
-        </div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-icon">📞</div>
-        <div class="contact-item-text">
-          <strong>Teléfono</strong>
-          <a href="tel:+13053071982">(305) 307-1982</a>
-        </div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-icon">🕐</div>
-        <div class="contact-item-text">
-          <strong>Horario</strong>
-          <table class="hours-table">
-            <tr><td>Hoy</td><td>09:00 am – 05:00 pm</td></tr>
-            <tr><td>Lun–Vie</td><td>09:00 am – 05:00 pm</td></tr>
-            <tr><td>Sáb–Dom</td><td>Cerrado</td></tr>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <div id="cotizar" class="quote-wrap">
-      <p class="form-title">Solicitud de Seguro Médico</p>
-      <p class="quote-intro">Llene su información básica y un agente licenciado le contactará lo más pronto posible. ¡Gracias por su voto de confianza!</p>
-      <form class="quote-form" data-site="tuguardian" data-lang="es"
+      <div class="quote-card" id="quote">
+        <h2 class="quote-title">Pida que le llame un agente autorizado</h2>
+        <p class="quote-intro">Toma cerca de un minuto. Un agente de seguros autorizado le contactará.</p>
+        <form class="quote-form" data-site="tuguardian" data-lang="es"
             data-endpoint="https://bha-crm.onrender.com/api/public/quote-request" novalidate>
         <div class="form-row">
           <div class="form-field">
@@ -523,31 +266,74 @@
           <label>
             <input type="checkbox" name="consent">
             <span><strong>Consentimiento de comunicaciones y uso de datos *</strong><br>
-            Autorizo a Birke Health Agency LLC, también operando como Tuguardianteasegura.com, a contactarme por teléfono, mensaje de texto o correo electrónico con información sobre cotizaciones o inscripción en seguros de salud, y a compartir mi información con fines comerciales legítimos. Doy mi consentimiento expreso por escrito conforme a la Ley de Protección al Consumidor Telefónico (TCPA), 47 U.S.C. § 227 y 47 C.F.R. § 64.1200, y la Ley CAN-SPAM, entendiendo que puedo revocar este consentimiento en cualquier momento respondiendo “STOP” o usando el enlace de baja correspondiente.</span>
+            Acepto que Birke Health Agency LLC (también operando como Tuguardianteasegura.com) comparta mi información con agentes y agencias de seguros autorizados, y que ellos y Birke Health me contacten sobre seguros de salud por teléfono, mensaje de texto o correo electrónico, incluso con tecnología automatizada o mensajes pregrabados. Doy mi consentimiento expreso por escrito conforme a la Ley de Protección al Consumidor Telefónico (TCPA), 47 U.S.C. § 227 y 47 C.F.R. § 64.1200, y la Ley CAN-SPAM. El consentimiento no es requisito para comprar nada. Pueden aplicar tarifas de mensajes y datos. Puedo revocar mi consentimiento en cualquier momento respondiendo STOP.</span>
           </label>
         </div>
         <button type="submit" class="btn-submit">Pedir Llamada</button>
         <p class="quote-status" role="alert"></p>
       </form>
-      <div class="form-success quote-success" tabindex="-1" hidden>
+        <div class="form-success quote-success" tabindex="-1" hidden>
         ✅ ¡Gracias! Un agente licenciado le contactará pronto.<br>
         ¿Necesita ayuda ahora? Llame al <a href="tel:+13053071982">(305) 307-1982</a>.
       </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- SOCIAL -->
-<div class="social-bar">
-  <h3>Connect With Us</h3>
-  <div class="social-links">
-    <a href="https://www.facebook.com/365792669948578" target="_blank" class="social-link">📘 Facebook</a>
-    <a href="https://www.instagram.com/tuguardianins" target="_blank" class="social-link">📸 Instagram</a>
-  </div>
-</div>
+  <section class="block soft" id="how">
+    <div class="wrap">
+      <h2 class="section-title">Cómo funciona</h2>
+      <p class="section-sub">Tres pasos, sin compromiso.</p>
+      <ol class="steps">
+      <li><h3>Díganos lo básico</h3><p>Comparta su contacto, código postal, tamaño del hogar y rango de ingresos.</p></li>
+      <li><h3>Un agente autorizado le contacta</h3><p>Referimos su solicitud a un agente o agencia de seguros autorizado, que le llama, escribe por texto o por correo.</p></li>
+      <li><h3>Usted decide</h3><p>El agente le explica los planes disponibles. Usted decide si se inscribe.</p></li>
+      </ol>
+    </div>
+  </section>
 
-<!-- FOOTER -->
-<footer>
+  <section class="block" id="guides">
+    <div class="wrap">
+      <h2 class="section-title">Guías para familias de Florida</h2>
+      <p class="section-sub">Respuestas sencillas sobre fechas límite, primas y cobertura.</p>
+      <div class="guides">
+      <a class="guide" href="/blog/inscripcion-abierta-2027-florida-fechas.html"><h3>Obamacare 2027 en Florida: Inscríbase antes del 15 de diciembre para tener seguro desde el 1 de enero</h3><p>Inscríbase antes del 15 de diciembre para tener seguro médico desde el 1 de enero, o antes del 15 de enero para el 1 de…</p><span>Leer guía →</span></a>
+      <a class="guide" href="/blog/aumento-primas-2027-florida.html"><h3>Las primas del Mercado suben en Florida para 2027: cómo comparar antes del 15 de diciembre</h3><p>Las primas del Mercado en Florida suben 10.4% en promedio para 2027, antes de créditos fiscales. Por qué su costo real varía y…</p><span>Leer guía →</span></a>
+      <a class="guide" href="/blog/medicaid-o-mercado-florida-2027.html"><h3>¿Medicaid o plan del Mercado en Florida? Cómo saber cuál le toca</h3><p>¿Medicaid o plan del Mercado en Florida? Cómo saber cuál le toca, por qué Medicaid no tiene fecha límite y qué hacer antes del…</p><span>Leer guía →</span></a>
+      <a class="guide" href="/blog/cheques-reembolso-aca-2026.html"><h3>Cheques de reembolso de $500 de Obamacare: lo que sabemos hasta ahora</h3><p>La Casa Blanca dice que casi 1 millón de personas del Mercado recibirán un cheque de $500. Quién califica, cuándo llegan y qué…</p><span>Leer guía →</span></a>
+      <a class="guide" href="/blog/jackson-prime-vs-plan-mercado-miami-dade.html"><h3>Tarjeta Jackson Prime o plan del Mercado en Miami-Dade: en qué se diferencian</h3><p>Qué es la tarjeta Jackson Prime, quién puede calificar en Miami-Dade y en qué se diferencia de un plan médico del Mercado de…</p><span>Leer guía →</span></a>
+      <a class="guide" href="/blog/centros-de-salud-comunitarios-doral.html"><h3>Clínicas comunitarias cerca de Doral que cobran según sus ingresos, y cuándo le conviene más un plan</h3><p>Centros de salud cerca de Doral que cobran según sus ingresos. Cómo encontrar uno con la herramienta de HRSA y por qué una…</p><span>Leer guía →</span></a>
+      </div>
+      <a class="more-link" href="/blog/">Ver todas las guías →</a>
+    </div>
+  </section>
+
+  <section class="block soft" id="faq">
+    <div class="wrap">
+      <h2 class="section-title">Preguntas frecuentes</h2>
+      <div class="faq">
+      <details><summary>¿Tu Guardián vende seguros?</summary><p>No. Tu Guardián es un sitio informativo y publicitario. Los planes los ofrecen los agentes autorizados que le contactan después de que usted lo pide.</p></details>
+      <details><summary>¿Cuánto me cuesta?</summary><p>Pedir una llamada es gratis. Los agentes pueden pagar a Tu Guardián por las referencias, y ese pago no depende de que usted compre un plan.</p></details>
+      <details><summary>¿Quién me va a contactar?</summary><p>Un agente o agencia de seguros autorizado a quien lo referimos, por teléfono, texto o correo, como se describe en la casilla de consentimiento del formulario. Responda STOP para dejar de recibir textos.</p></details>
+      <details><summary>¿Es un sitio del gobierno?</summary><p>No. Tu Guardián no está afiliado ni respaldado por Medicare, el Mercado de Seguros Médicos ni ninguna agencia del gobierno. La inscripción oficial está en HealthCare.gov.</p></details>
+      <details><summary>¿Por qué piden fecha de nacimiento e ingresos?</summary><p>Los agentes los usan para revisar qué planes y ayudas económicas pueden aplicar a usted.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <h2 class="section-title">Contacto</h2>
+      <p class="section-sub">Tu Guardián publica guías de seguros de salud en español para familias de Florida y conecta a quienes lo piden con agentes de seguros autorizados.</p>
+      <div class="contact-grid">
+        <div><strong>Teléfono</strong><a href="tel:3053071982">(305) 307-1982</a></div>
+        <div><strong>Horario</strong><span>Lunes a viernes, 9 AM a 5 PM</span></div>
+        <div><strong>Área de servicio</strong><span>Todo Florida, por teléfono y en línea</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
   <div class="footer-inner">
     <p class="footer-copy">© 2026 <strong>Tu Guardián</strong>. Todos los derechos reservados.</p>
     <ul class="footer-nav">
@@ -559,15 +345,14 @@
     <p class="footer-copy">Agente de seguros médicos licenciado: Christian Madrigal, NPN 20337917</p>
   </div>
 </footer>
-
-<script src="quote-form.js" defer></script>
-<script>
-  // Hamburger
-  document.getElementById('menuBtn').addEventListener('click', () => {
-    const ul = document.querySelector('.nav-links');
-    if (ul.style.display === 'flex') { ul.style.display = 'none'; }
-    else { Object.assign(ul.style, { display:'flex', flexDirection:'column', position:'absolute', top:'74px', left:'0', right:'0', background:'#0a0a0a', padding:'1.5rem 2rem', borderBottom:'2px solid #a5ff57', zIndex:'99', gap:'1.2rem' }); }
-  });
-</script>
+  <script src="quote-form.js" defer></script>
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', function () {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(function (a) {
+      a.addEventListener('click', function () { document.getElementById('navLinks').classList.remove('open'); });
+    });
+  </script>
 </body>
 </html>
