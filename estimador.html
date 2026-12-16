@@ -148,6 +148,8 @@
     .est-table th, .est-table td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--line); }
     .est-table th { color: var(--muted); font-weight: 600; }
     .est-form input[type=range] { padding: 0; border: 0; margin-top: .6rem; accent-color: var(--accent); }
+    .est-more summary { cursor: pointer; color: var(--accent); font-size: .9rem; font-weight: 600; }
+    .est-more label { margin-top: .8rem; }
     .prose { max-width: 46rem; }
     .prose h2 { font-size: 1.35rem; margin: 2rem 0 .6rem; }
     .prose p, .prose li { color: #343b44; margin-bottom: .7rem; }
@@ -199,11 +201,12 @@
             <input id="slider" type="range" min="10000" max="150000" step="500" value="40000" aria-label="Ajustar el ingreso con el control deslizante">
             <p class="hint">Al año, en dólares. Incluya a todos los que están en su declaración de impuestos.</p>
           </div>
-          <div>
+          <details class="est-more">
+            <summary>¿Quiere ver su crédito en dólares? Agregue la prima de referencia.</summary>
             <label for="bench">Prima mensual del plan de referencia (opcional)</label>
             <input id="bench" type="text" inputmode="decimal" autocomplete="off" placeholder="650">
             <p class="hint">El segundo plan Silver más barato para su edad y condado, que aparece en HealthCare.gov. Agréguela para ver un crédito fiscal estimado.</p>
-          </div>
+          </details>
           <p class="est-error" id="err" role="alert"></p>
         </form>
       </div>
