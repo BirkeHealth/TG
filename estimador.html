@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estimador de Subsidio ACA en Florida | Tu Guardián</title>
+  <meta name="description" content="Calcule su crédito fiscal ACA para 2027. Ingrese su hogar e ingresos y vea su nivel de pobreza y lo máximo que pagaría por el plan de referencia.">
+  <link rel="canonical" href="https://tuguardianteasegura.com/estimador.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tu Guardián">
+  <meta property="og:locale" content="es_US">
+  <meta property="og:url" content="https://tuguardianteasegura.com/estimador.html">
+  <meta property="og:title" content="Estimador de Subsidio ACA en Florida | Tu Guardián">
+  <meta property="og:description" content="Calcule su crédito fiscal ACA para 2027. Ingrese su hogar e ingresos y vea su nivel de pobreza y lo máximo que pagaría por el plan de referencia.">
+  <meta property="og:image" content="https://tuguardianteasegura.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    :root { --accent: #0d6e2f; --accent-dark: #095223; --accent-pale: #eaf6ee; --ink: #1f2328; --muted: #5b6470; --line: #e3e6ea; --soft: #f6f7f9; --white: #fff;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--ink); background: var(--white); line-height: 1.55; font-size: 16px; }
+    a { color: var(--accent); }
+    img { max-width: 100%; height: auto; }
+    .hero-grid > *, .form-row > * { min-width: 0; }
+    .trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
+    .trust .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-top: 1.1rem; padding-bottom: 1.1rem; font-size: .92rem; color: var(--muted); }
+    .trust strong { display: block; color: var(--ink); font-size: .95rem; }
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .tile { display: block; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 1.1rem 1.2rem; transition: box-shadow .15s, transform .15s; }
+    .tile:hover { box-shadow: 0 8px 24px rgba(20,30,45,.1); transform: translateY(-2px); }
+    .tile strong { display: block; font-size: 1.02rem; margin-bottom: .25rem; }
+    .tile span { color: var(--muted); font-size: .9rem; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+    .disclosure { background: var(--soft); border-bottom: 1px solid var(--line); font-size: .78rem; color: var(--muted); padding: .45rem 0; }
+    .deadline-bar { background: var(--accent); color: #fff; text-align: center; font-size: .9rem; padding: .55rem 1rem; }
+    .deadline-bar a { color: #fff; font-weight: 700; }
+    nav.site-nav { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
+    nav.site-nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 68px; }
+    .nav-logo img { display: block; }
+    .nav-links { display: flex; align-items: center; gap: 1.6rem; list-style: none; }
+    .nav-links a { color: var(--ink); text-decoration: none; font-size: .95rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links .nav-cta { background: var(--accent); color: #fff; padding: .55rem 1.1rem; border-radius: 999px; font-weight: 600; }
+    .nav-links .nav-cta:hover { background: var(--accent-dark); color: #fff; }
+    .hamburger { display: none; background: none; border: 0; padding: .5rem; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; }
+    .hero { background: linear-gradient(180deg, var(--accent-pale) 0%, #fff 100%); padding: 3.5rem 0 3rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: start; }
+    .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .8rem; }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.12; letter-spacing: -.02em; margin-bottom: 1rem; }
+    .hero-sub { font-size: 1.15rem; color: var(--muted); max-width: 34rem; margin-bottom: 1.5rem; }
+    .checks { list-style: none; display: grid; gap: .7rem; margin-bottom: 1.5rem; }
+    .checks li { display: flex; gap: .65rem; align-items: flex-start; font-size: 1rem; }
+    .checks li::before { content: ""; flex: none; width: 1.3rem; height: 1.3rem; border-radius: 50%; margin-top: .1rem;
+      background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3Cpath fill='none' stroke='white' stroke-width='2.2' d='M5 10.5l3.2 3.2L15 6.8'/%3E%3C/svg%3E") center/100% no-repeat; }
+    .hero-phone { font-size: .95rem; color: var(--muted); }
+    .hero-phone a { font-weight: 700; text-decoration: none; }
+    .quote-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.6rem; box-shadow: 0 10px 30px rgba(20,30,45,.08); scroll-margin-top: 90px; }
+    .quote-title { font-size: 1.35rem; margin-bottom: .3rem; }
+    .quote-intro { color: var(--muted); font-size: .92rem; margin-bottom: 1.1rem; }
+    .quote-form { display: grid; gap: .85rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
+    .form-group, .form-field { display: grid; gap: .3rem; align-content: start; }
+    .quote-form label { font-size: .8rem; font-weight: 600; color: var(--ink); }
+    .quote-form input[type=text], .quote-form input[type=tel], .quote-form input[type=email], .quote-form input[type=date], .quote-form select {
+      width: 100%; font: inherit; font-size: .95rem; padding: .65rem .8rem; border: 1px solid #c9ced6; border-radius: 8px; background: #fff; color: var(--ink); }
+    .quote-form input:focus, .quote-form select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+    .quote-consent label { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; font-size: .74rem; line-height: 1.5; color: var(--muted); cursor: pointer; }
+    .quote-consent strong { color: var(--ink); }
+    .quote-consent input { margin-top: .2rem; width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
+    .quote-form button[type=submit] { font: inherit; font-weight: 700; font-size: 1rem; background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: .85rem 1.2rem; cursor: pointer; }
+    .quote-form button[type=submit]:hover { background: var(--accent-dark); }
+    .quote-form button[type=submit]:disabled { opacity: .6; cursor: wait; }
+    .has-error input, .has-error select { border-color: #c62828 !important; }
+    .field-error { color: #c62828; font-size: .78rem; }
+    .quote-consent .field-error { display: block; margin: .3rem 0 0 1.7rem; }
+    .quote-status { color: #c62828; font-size: .9rem; min-height: 1em; }
+    .quote-form[hidden] { display: none !important; }
+    .quote-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    .form-success { display: none; background: var(--accent-pale); border: 1px solid var(--accent); border-radius: 10px; padding: 1.1rem; text-align: center; }
+    .quote-success:not([hidden]) { display: block; }
+    section.block { padding: 3.5rem 0; }
+    section.block.soft { background: var(--soft); }
+    .section-title { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.01em; margin-bottom: .5rem; }
+    .section-sub { color: var(--muted); max-width: 40rem; margin-bottom: 2rem; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; counter-reset: s; }
+    .steps li { counter-increment: s; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; }
+    .steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; margin-bottom: .7rem; }
+    .steps h3 { font-size: 1.05rem; margin-bottom: .3rem; }
+    .steps p { color: var(--muted); font-size: .94rem; }
+    .guides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .guide { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; text-decoration: none; color: var(--ink); transition: box-shadow .15s, transform .15s; }
+    .guide:hover { box-shadow: 0 8px 24px rgba(20,30,45,.1); transform: translateY(-2px); }
+    .guide h3 { font-size: 1.02rem; line-height: 1.35; margin-bottom: .5rem; }
+    .guide p { color: var(--muted); font-size: .9rem; flex: 1; }
+    .guide span { color: var(--accent); font-weight: 600; font-size: .9rem; margin-top: .8rem; }
+    .more-link { display: inline-block; margin-top: 1.4rem; font-weight: 600; }
+    .faq { max-width: 52rem; }
+    .faq details { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+    .faq summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--accent); }
+    .faq details[open] summary::after { content: "\2212"; }
+    .faq details p { color: var(--muted); margin-top: .6rem; }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .contact-grid div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
+    .contact-grid strong { display: block; margin-bottom: .25rem; }
+    .contact-grid span, .contact-grid a { color: var(--muted); }
+    footer { background: #14181d; color: #c9ced6; padding: 2.5rem 0; font-size: .85rem; }
+    footer a { color: #fff; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; display: grid; gap: .8rem; }
+    .footer-links, .footer-nav { list-style: none; display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .footer-copy { max-width: 60rem; line-height: 1.55; }
+    @media (max-width: 900px) {
+      .hero-grid, .steps, .guides, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+      .trust .wrap, .tiles { grid-template-columns: minmax(0, 1fr); }
+      .hero { padding-top: 2rem; }
+      .hamburger { display: block; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; padding: 1rem 1.25rem 1.4rem; gap: 1rem; }
+      .nav-links.open { display: flex; }
+    }
+    @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+    .est-hero { background: linear-gradient(180deg, var(--accent-pale) 0%, #fff 100%); padding: 3rem 0 1rem; }
+    .est-hero h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.14; letter-spacing: -.02em; margin-bottom: .8rem; }
+    .est-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 2rem; align-items: start; padding-bottom: 3rem; }
+    .est-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.6rem; box-shadow: 0 10px 30px rgba(20,30,45,.08); }
+    .est-form { display: grid; gap: 1rem; }
+    .est-form label { font-size: .85rem; font-weight: 600; display: block; margin-bottom: .3rem; }
+    .est-form .hint { font-weight: 400; color: var(--muted); font-size: .8rem; margin-top: .25rem; }
+    .est-form input, .est-form select { width: 100%; font: inherit; padding: .65rem .8rem; border: 1px solid #c9ced6; border-radius: 8px; background: #fff; color: var(--ink); }
+    .est-form input:focus, .est-form select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+    .est-form button { font: inherit; font-weight: 700; font-size: 1rem; background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: .85rem 1.2rem; cursor: pointer; }
+    .est-form button:hover { background: var(--accent-dark); }
+    .est-error { color: #c62828; font-size: .85rem; min-height: 1.2em; }
+    .est-result { min-height: 8rem; }
+    .est-result .big { font-size: 2.2rem; font-weight: 800; letter-spacing: -.02em; color: var(--accent); line-height: 1.1; }
+    .est-result dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; margin: 1rem 0; font-size: .95rem; }
+    .est-result dt { color: var(--muted); }
+    .est-result dd { font-weight: 600; text-align: right; }
+    .est-note { font-size: .85rem; color: var(--muted); margin-top: .8rem; }
+    .est-cta { display: inline-block; margin-top: 1rem; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: .75rem 1.3rem; border-radius: 999px; }
+    .est-cta:hover { background: var(--accent-dark); }
+    .est-table { border-collapse: collapse; width: 100%; font-size: .92rem; max-width: 40rem; }
+    .est-table th, .est-table td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--line); }
+    .est-table th { color: var(--muted); font-weight: 600; }
+    .prose { max-width: 46rem; }
+    .prose h2 { font-size: 1.35rem; margin: 2rem 0 .6rem; }
+    .prose p, .prose li { color: #343b44; margin-bottom: .7rem; }
+    .prose ul { padding-left: 1.2rem; }
+    @media (max-width: 900px) { .est-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+  <script src="tracking.js" defer></script>
+</head>
+<body>
+  <div class="disclosure"><div class="wrap">Divulgación publicitaria: Tu Guardián es un sitio informativo y publicitario, no una agencia de seguros. Los agentes autorizados a quienes lo referimos pueden pagarnos, y el pago no depende de que usted compre un plan.</div></div>
+  <nav class="site-nav">
+    <div class="wrap">
+      <a href="/" class="nav-logo"><img src="logo-nav.webp" width="252" height="56" alt="Tu Guardián"></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/#topics">Temas</a></li>
+        <li><a href="/#guides">Guías</a></li>
+        <li><a href="/estimador.html">Estimador de subsidio</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+        <li><a href="/#contact">Contacto</a></li>
+        <li><a href="/#quote" class="nav-cta">Hablar con un agente</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Menú" id="menuBtn"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <section class="est-hero">
+    <div class="wrap">
+      <p class="eyebrow">Herramienta gratis</p>
+      <h1>Estimador de subsidio ACA para 2027</h1>
+      <p class="hero-sub">Vea dónde queda su ingreso frente al nivel federal de pobreza y lo máximo que le debería costar al mes el plan de referencia. Nada de lo que escriba aquí sale de su navegador.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap est-grid">
+      <div class="est-card">
+        <form class="est-form" id="est" novalidate>
+          <div>
+            <label for="size">Personas en su hogar fiscal</label>
+            <select id="size">
+              <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+              <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+              <option value="9">9</option><option value="10">10</option>
+            </select>
+          </div>
+          <div>
+            <label for="income">Ingreso anual esperado del hogar en 2027 (MAGI), antes de impuestos</label>
+            <input id="income" type="text" inputmode="numeric" autocomplete="off" placeholder="45000">
+            <p class="hint">Al año, en dólares. Incluya a todos los que están en su declaración de impuestos.</p>
+          </div>
+          <div>
+            <label for="bench">Prima mensual del plan de referencia (opcional)</label>
+            <input id="bench" type="text" inputmode="decimal" autocomplete="off" placeholder="650">
+            <p class="hint">El segundo plan Silver más barato para su edad y condado, que aparece en HealthCare.gov. Agréguela para ver un crédito fiscal estimado.</p>
+          </div>
+          <p class="est-error" id="err" role="alert"></p>
+          <button type="submit">Calcular mis costos</button>
+        </form>
+      </div>
+
+      <div class="est-card est-result" id="result" aria-live="polite">
+        <p class="big" style="font-size:1.2rem;color:var(--ink)">Su estimado aparece aquí.</p>
+        <p class="est-note">Escriba el tamaño de su hogar y sus ingresos, y oprima el botón.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block soft">
+    <div class="wrap prose">
+      <h2>Cómo funciona este estimado</h2>
+      <p>Su crédito fiscal de la prima es el costo del plan Silver de referencia menos una parte fija de su ingreso. Esa parte, llamada porcentaje aplicable, sube a medida que sube el ingreso. Esta herramienta usa la tabla que el IRS publicó para 2027 en el <a href="https://www.irs.gov/pub/irs-drop/rp-26-26.pdf" rel="noopener">Revenue Procedure 2026-26</a> (en inglés). Dentro de cada rango el porcentaje sube en línea recta del primer número al segundo.</p>
+      <table class="est-table">
+        <thead><tr><th>Ingreso vs. nivel de pobreza</th><th>Parte del ingreso</th></tr></thead>
+        <tbody>
+          <tr><td>Menos de 133%</td><td>2.15%</td></tr>
+          <tr><td>133% a 150%</td><td>3.23% to 4.30%</td></tr>
+          <tr><td>150% a 200%</td><td>4.30% to 6.78%</td></tr>
+          <tr><td>200% a 250%</td><td>6.78% to 8.66%</td></tr>
+          <tr><td>250% a 300%</td><td>8.66% to 10.22%</td></tr>
+          <tr><td>300% a 400%</td><td>10.22%</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem">Las cifras del nivel de pobreza vienen de las <a href="https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines" rel="noopener">guías de pobreza 2026 del HHS</a> (en inglés) para los 48 estados contiguos: $15,960 para una persona, más $5,680 por cada persona adicional. La cobertura que empieza en 2027 usa estas guías de 2026.</p>
+      <h2>Lo que este estimado no incluye</h2>
+      <ul>
+        <li>La prima real del plan de referencia depende de su edad, su condado y los planes que se ofrezcan ese año. Consúltela en HealthCare.gov.</li>
+        <li>Con más de 400% del nivel de pobreza, esta tabla no da crédito. Por debajo de 100%, los créditos del Mercado generalmente no están disponibles, aunque pueden aplicar otros programas como Medicaid o KidCare.</li>
+        <li>Puede que no califique para el crédito si tiene una oferta de cobertura asequible de su empleador, o según su estatus migratorio.</li>
+        <li>El Congreso puede cambiar estas reglas. Si lo hace, las cifras de aquí cambiarán.</li>
+      </ul>
+      <p>Esta herramienta da solo un estimado. No es una cotización, no es asesoría de impuestos ni una decisión sobre su elegibilidad. Solo el Mercado puede determinar su crédito real.</p>
+      <p style="font-size:.85rem;color:var(--muted)">Fuentes verificadas el 15 de diciembre de 2026.</p>
+    </div>
+  </section>
+
+  <footer>
+  <div class="footer-inner">
+    <p class="footer-copy">© 2026 <strong>Tu Guardián</strong>. Todos los derechos reservados.</p>
+    <ul class="footer-nav">
+      <li><a href="tuguardian-privacy.html">Privacy Policy</a></li>
+      <li><a href="tuguardian-terms.html">Terms &amp; Conditions</a></li>
+    </ul>
+    <p class="footer-copy">5085 NW 7th St, Miami, FL 33126 &nbsp;·&nbsp; Servimos a todo Florida &nbsp;·&nbsp; <a href="tel:3053071982" style="color:inherit;text-decoration:none;">(305) 307-1982</a></p>
+    <p class="footer-copy">Tu Guardián es un sitio informativo y publicitario. No es una agencia de seguros, no vende seguros, no da cotizaciones ni inscribe a nadie en un plan. La información que envíes se comparte con agentes y agencias de seguros autorizados que pueden contactarte. No estamos afiliados ni respaldados por Medicare, el Mercado de Seguros Médicos ni ninguna agencia del gobierno.</p>
+    <p class="footer-copy">Agente de seguros médicos licenciado: Christian Madrigal, NPN 20337917</p>
+  </div>
+</footer>
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', function () {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(function (a) {
+      a.addEventListener('click', function () { document.getElementById('navLinks').classList.remove('open'); });
+    });
+
+    // 2026 HHS guidelines, 48 states + DC. Used for 2027 coverage.
+    var FPL_BASE = 15960, FPL_EXTRA = 5680;
+    // [lower % of FPL, initial %, final %] from IRS Rev. Proc. 2026-26 section 3.01
+    var BANDS = [[0, 2.15, 2.15], [133, 3.23, 4.30], [150, 4.30, 6.78], [200, 6.78, 8.66], [250, 8.66, 10.22], [300, 10.22, 10.22]];
+    var BAND_TOP = [133, 150, 200, 250, 300, 400];
+
+    function appPct(fplPct) {
+      for (var i = 0; i < BANDS.length; i++) {
+        if (fplPct < BAND_TOP[i] || i === BANDS.length - 1) {
+          var lo = BANDS[i][0], span = BAND_TOP[i] - lo;
+          return BANDS[i][1] + (BANDS[i][2] - BANDS[i][1]) * (fplPct - lo) / span;
+        }
+      }
+    }
+    function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+    function num(v) { return parseFloat(String(v).replace(/[$,\s]/g, '')); }
+    function row(dl, k, v) {
+      var dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = k; dd.textContent = v; dl.appendChild(dt); dl.appendChild(dd);
+    }
+    function para(cls, text) { var p = document.createElement('p'); p.className = cls; p.textContent = text; return p; }
+
+    function compute(size, income, bench) {
+      var fpl = FPL_BASE + FPL_EXTRA * (size - 1);
+      var pct = income / fpl * 100;
+      var out = { fpl: fpl, pct: pct };
+      if (pct < 100) out.status = 'below';
+      else if (pct > 400) out.status = 'above';
+      else {
+        out.status = 'ok';
+        out.appPct = appPct(pct);
+        out.monthly = income * out.appPct / 100 / 12;
+        if (bench > 0) out.credit = Math.max(0, bench - out.monthly);
+      }
+      return out;
+    }
+
+    document.getElementById('est').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = document.getElementById('err'), box = document.getElementById('result');
+      var size = parseInt(document.getElementById('size').value, 10);
+      var income = num(document.getElementById('income').value);
+      var benchRaw = document.getElementById('bench').value.trim();
+      var bench = benchRaw === '' ? 0 : num(benchRaw);
+      err.textContent = '';
+      if (!(income > 0) || income > 10000000) { err.textContent = 'Escriba el ingreso anual de su hogar como número, por ejemplo 45000.'; return; }
+      if (isNaN(bench) || bench < 0) { err.textContent = 'Escriba la prima del plan de referencia como número, o déjela en blanco.'; return; }
+      var r = compute(size, income, bench);
+      box.textContent = '';
+      var dl = document.createElement('dl');
+      row(dl, 'Nivel de pobreza para ' + size + (size === 1 ? ' persona' : ' personas'), money(r.fpl) + ' al año');
+      row(dl, 'Su ingreso como parte de ese nivel', Math.round(r.pct) + '%');
+      if (r.status === 'ok') {
+        box.appendChild(para('est-note', 'Lo máximo que debería pagar por el plan Silver de referencia'));
+        box.appendChild(para('big', money(r.monthly) + ' al mes'));
+        row(dl, 'Parte de su ingreso', r.appPct.toFixed(2) + '%');
+        if (r.credit !== undefined) {
+          row(dl, 'Prima de referencia que ingresó', money(bench) + ' al mes');
+          row(dl, 'Crédito fiscal estimado', money(r.credit) + ' al mes');
+        }
+        box.appendChild(dl);
+        box.appendChild(para('est-note', r.credit !== undefined
+          ? 'El crédito también puede bajar el precio de otros planes. Un plan más barato puede costar menos que la cantidad de arriba, y uno más caro cuesta más.'
+          : 'Agregue la prima de referencia para ver un crédito estimado. Los planes más baratos que el de referencia pueden costar menos que esta cantidad.'));
+      } else if (r.status === 'above') {
+        box.appendChild(para('big', 'Sin crédito con este ingreso'));
+        box.appendChild(dl);
+        box.appendChild(para('est-note', 'Con más de 400% del nivel de pobreza, la tabla de 2027 no da crédito fiscal. Aun así puede comprar un plan a precio completo.'));
+      } else {
+        box.appendChild(para('big', 'Por debajo del rango de crédito'));
+        box.appendChild(dl);
+        box.appendChild(para('est-note', 'Con menos de 100% del nivel de pobreza, los créditos del Mercado generalmente no están disponibles. Pueden aplicar Medicaid, KidCare u otros programas. Un agente puede orientarle.'));
+      }
+      var a = document.createElement('a');
+      a.className = 'est-cta'; a.href = '/#quote'; a.textContent = 'Hablar con un agente autorizado';
+      box.appendChild(a);
+      box.appendChild(para('est-note', 'Solo un estimado. No es una cotización, asesoría de impuestos ni una decisión de elegibilidad.'));
+    });
+  </script>
+</body>
+</html>
