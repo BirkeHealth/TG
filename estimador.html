@@ -147,6 +147,7 @@
     .est-table { border-collapse: collapse; width: 100%; font-size: .92rem; max-width: 40rem; }
     .est-table th, .est-table td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--line); }
     .est-table th { color: var(--muted); font-weight: 600; }
+    .est-form input[type=range] { padding: 0; border: 0; margin-top: .6rem; accent-color: var(--accent); }
     .prose { max-width: 46rem; }
     .prose h2 { font-size: 1.35rem; margin: 2rem 0 .6rem; }
     .prose p, .prose li { color: #343b44; margin-bottom: .7rem; }
@@ -194,7 +195,8 @@
           </div>
           <div>
             <label for="income">Ingreso anual esperado del hogar en 2027 (MAGI), antes de impuestos</label>
-            <input id="income" type="text" inputmode="numeric" autocomplete="off" placeholder="45000">
+            <input id="income" type="text" inputmode="numeric" autocomplete="off" value="40000" placeholder="45000">
+            <input id="slider" type="range" min="10000" max="150000" step="500" value="40000" aria-label="Ajustar el ingreso con el control deslizante">
             <p class="hint">Al año, en dólares. Incluya a todos los que están en su declaración de impuestos.</p>
           </div>
           <div>
@@ -203,13 +205,12 @@
             <p class="hint">El segundo plan Silver más barato para su edad y condado, que aparece en HealthCare.gov. Agréguela para ver un crédito fiscal estimado.</p>
           </div>
           <p class="est-error" id="err" role="alert"></p>
-          <button type="submit">Calcular mis costos</button>
         </form>
       </div>
 
       <div class="est-card est-result" id="result" aria-live="polite">
         <p class="big" style="font-size:1.2rem;color:var(--ink)">Su estimado aparece aquí.</p>
-        <p class="est-note">Escriba el tamaño de su hogar y sus ingresos, y oprima el botón.</p>
+        <p class="est-note">Escriba el tamaño de su hogar y sus ingresos para ver su estimado.</p>
       </div>
     </div>
   </section>
@@ -299,16 +300,17 @@
       return out;
     }
 
-    document.getElementById('est').addEventListener('submit', function (e) {
-      e.preventDefault();
+    var INITIAL = document.getElementById('result').innerHTML;
+    function update() {
       var err = document.getElementById('err'), box = document.getElementById('result');
       var size = parseInt(document.getElementById('size').value, 10);
       var income = num(document.getElementById('income').value);
       var benchRaw = document.getElementById('bench').value.trim();
       var bench = benchRaw === '' ? 0 : num(benchRaw);
       err.textContent = '';
-      if (!(income > 0) || income > 10000000) { err.textContent = 'Escriba el ingreso anual de su hogar como número, por ejemplo 45000.'; return; }
-      if (isNaN(bench) || bench < 0) { err.textContent = 'Escriba la prima del plan de referencia como número, o déjela en blanco.'; return; }
+      if (document.getElementById('income').value.trim() === '') { box.innerHTML = INITIAL; return; }
+      if (!(income > 0) || income > 10000000) { box.innerHTML = INITIAL; err.textContent = 'Escriba el ingreso anual de su hogar como número, por ejemplo 45000.'; return; }
+      if (isNaN(bench) || bench < 0) { box.innerHTML = INITIAL; err.textContent = 'Escriba la prima del plan de referencia como número, o déjela en blanco.'; return; }
       var r = compute(size, income, bench);
       box.textContent = '';
       var dl = document.createElement('dl');
@@ -339,7 +341,17 @@
       a.className = 'est-cta'; a.href = '/#quote'; a.textContent = 'Hablar con un agente autorizado';
       box.appendChild(a);
       box.appendChild(para('est-note', 'Solo un estimado. No es una cotización, asesoría de impuestos ni una decisión de elegibilidad.'));
+    }
+    var form = document.getElementById('est'), inc = document.getElementById('income'), sl = document.getElementById('slider');
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    ['input', 'change'].forEach(function (ev) {
+      form.addEventListener(ev, function (e) {
+        if (e.target === sl) inc.value = sl.value;
+        else if (e.target === inc) { var v = num(inc.value); if (v >= +sl.min && v <= +sl.max) sl.value = v; }
+        update();
+      });
     });
+    update();
   </script>
 </body>
 </html>
