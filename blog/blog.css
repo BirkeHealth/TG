@@ -172,3 +172,16 @@ section.contact-section, .contact { background: #f8f6f2; border-top: 1px solid #
 .field-error, .quote-status { color: #c62828; }
 .form-success { background: #eaf6ee; border: 1px solid #0d6e2f; color: #1f2328; }
 .quote-success a { color: #0d6e2f; }
+
+/* Footer: matches the homepage. */
+footer { background: #14181d; color: #c9ced6; padding: 2.5rem 1.25rem; font-size: .85rem; }
+footer a { color: #fff; }
+.footer-inner { max-width: 1120px; display: grid; gap: .8rem; justify-content: stretch; align-items: start; text-align: left; }
+.footer-links, .footer-nav { gap: 1.2rem; flex-wrap: wrap; }
+.footer-links a, .footer-nav a { font-size: .85rem; font-weight: 400; text-transform: none; letter-spacing: 0; color: #fff; }
+.footer-links a:hover, .footer-nav a:hover { text-decoration: underline; color: #fff; }
+.footer-brand, .footer-copy { font-family: inherit; font-size: .85rem; color: #c9ced6; line-height: 1.55; }
+.footer-brand strong, .footer-copy strong { color: #fff; }
+.footer-copy a { color: inherit; }
+@media (max-width: 760px) { .footer-inner { text-align: left; } }
+.btn-gold, .btn-pill, .btn-form, .btn-submit { box-shadow: none; }
